@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>MediSafe | Storage Monitor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">✚</div><div><b>MediSafe</b><small>STORAGE MONITOR</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-page="overview"><span>▦</span> Overview</button>
+      <button class="nav-item" data-page="history"><span>◷</span> History & alerts</button>
+      <button class="nav-item" data-page="settings"><span>⚙</span> Device settings</button>
+      <div class="sidebar-bottom">
+        <div class="connection-card"><span class="pulse"></span><div><b id="sideConnection">Demo mode</b><small id="sideConnectionSub">Using sample readings</small></div></div>
+        <div class="profile"><div class="avatar">MS</div><div><b>Medicine Store</b><small>Local workspace</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><div class="brand-mark">✚</div><b>MediSafe</b></div>
+        <div class="breadcrumb">Workspace <span>/</span> <b id="pageCrumb">Overview</b></div>
+        <div class="top-actions"><span class="demo-pill" id="modePill">● DEMO SIMULATION</span><button class="icon-btn" id="notificationBtn" aria-label="Show alerts">♧</button></div>
+      </header>
+
+      <section class="page active" id="page-overview">
+        <div class="welcome-row"><div><div class="eyebrow">MONITORING CENTER</div><h1>Storage overview</h1><p class="muted">Keep an eye on your medicine storage conditions.</p></div><div class="date-chip" id="currentDate">—</div></div>
+        <div class="banner" id="statusBanner"><div class="banner-icon">✓</div><div><b id="bannerTitle">All conditions look good</b><p id="bannerText">Readings are within your configured demonstration limits.</p></div><span class="banner-status" id="bannerStatus">NORMAL</span></div>
+
+        <div class="section-heading"><div><h2>Live conditions</h2><p class="muted">Latest sensor readings</p></div><span class="updated" id="lastUpdated">Updated just now</span></div>
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-top"><span>Temperature</span><span class="metric-icon temp">⌁</span></div><div class="metric-value"><strong id="temperature">5.0</strong><span>°C</span></div><div class="metric-foot"><span id="tempState" class="state good">● Within range</span><span class="range" id="tempRange">2–8 °C</span></div><div class="meter"><i id="tempMeter"></i></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Humidity</span><span class="metric-icon humidity">◌</span></div><div class="metric-value"><strong id="humidity">45</strong><span>%</span></div><div class="metric-foot"><span id="humidityState" class="state good">● Within range</span><span class="range" id="humidityRange">30–60 %</span></div><div class="meter humidity-meter"><i id="humidityMeter"></i></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Device status</span><span class="metric-icon device">⌁</span></div><div class="device-value"><span class="device-dot" id="deviceDot"></span><strong id="deviceStatus">Online</strong></div><div class="metric-foot"><span class="muted" id="deviceDetail">Demo sensor feed active</span><span class="range">ESP32</span></div><div class="device-footer"><span>Wi-Fi</span><b id="wifiStatus">Simulated</b></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Alerts today</span><span class="metric-icon alerts">!</span></div><div class="metric-value"><strong id="alertCount">0</strong><span class="unit-word">events</span></div><div class="metric-foot"><span class="state neutral" id="alertFoot">No active alerts</span><span class="range">Today</span></div><button class="text-link" data-goto="history">View alert history →</button></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel chart-panel"><div class="panel-head"><div><h2>Condition trend</h2><p class="muted">Recent temperature readings</p></div><div class="chart-legend"><span><i></i> Temperature °C</span></div></div><div class="chart-wrap"><canvas id="trendChart" aria-label="Temperature trend chart"></canvas></div><div class="chart-bottom"><span>Live sample trend</span><span id="chartRange">Last 20 readings</span></div></article>
+          <article class="panel"><div class="panel-head"><div><h2>Storage profile</h2><p class="muted">Configured limits</p></div><span class="tag">ACTIVE</span></div><div class="profile-list"><div><span class="profile-symbol blue">⌁</span><div><b>Temperature</b><small>Allowed range</small></div><strong id="profileTemp">2–8 °C</strong></div><div><span class="profile-symbol teal">◌</span><div><b>Humidity</b><small>Allowed range</small></div><strong id="profileHumidity">30–60 %</strong></div><div><span class="profile-symbol violet">◷</span><div><b>Check interval</b><small>Sample frequency</small></div><strong>5 seconds</strong></div></div><button class="secondary-btn full" data-goto="settings">Manage settings</button></article>
+        </div>
+        <div class="panel recent-panel"><div class="panel-head"><div><h2>Recent activity</h2><p class="muted">Latest system events</p></div><button class="text-link" data-goto="history">View all →</button></div><div id="recentActivity" class="activity-list"><div class="empty">No events recorded yet.</div></div></div>
+        <p class="disclaimer">Prototype dashboard · Demo values are simulated unless connected to an ESP32 device. This is not a validated medicine-storage instrument.</p>
+      </section>
+
+      <section class="page" id="page-history">
+        <div class="welcome-row"><div><div class="eyebrow">AUDIT TRAIL</div><h1>History & alerts</h1><p class="muted">Review recorded readings and condition events.</p></div><button class="secondary-btn" id="exportBtn">↓ Export CSV</button></div>
+        <div class="history-stats"><div class="mini-stat"><small>Total readings</small><b id="totalReadings">0</b></div><div class="mini-stat"><small>Out-of-range events</small><b id="totalEvents">0</b></div><div class="mini-stat"><small>Current status</small><b id="historyStatus">Normal</b></div></div>
+        <article class="panel"><div class="panel-head"><div><h2>Event log</h2><p class="muted">Newest events appear first</p></div><button class="text-link" id="clearHistory">Clear demo history</button></div><div class="table-wrap"><table><thead><tr><th>TIME</th><th>EVENT</th><th>TEMPERATURE</th><th>HUMIDITY</th><th>STATUS</th></tr></thead><tbody id="historyRows"><tr><td colspan="5" class="empty">No readings recorded yet.</td></tr></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="welcome-row"><div><div class="eyebrow">CONFIGURATION</div><h1>Device settings</h1><p class="muted">Set demonstration thresholds and connect your ESP32.</p></div></div>
+        <div class="settings-grid">
+          <article class="panel"><div class="panel-head"><div><h2>Storage thresholds</h2><p class="muted">Change these to match the product's approved storage instructions.</p></div></div>
+            <div class="form-grid"><label>Minimum temperature (°C)<input id="minTemp" type="number" step="0.1" value="2"></label><label>Maximum temperature (°C)<input id="maxTemp" type="number" step="0.1" value="8"></label><label>Minimum humidity (%)<input id="minHumidity" type="number" step="1" value="30"></label><label>Maximum humidity (%)<input id="maxHumidity" type="number" step="1" value="60"></label></div>
+            <button class="primary-btn" id="saveSettings">Save thresholds</button><p class="helper">Default values are illustrative only. Different medicines require different storage conditions. Always use the manufacturer's label or approved guidance.</p>
+          </article>
+          <article class="panel"><div class="panel-head"><div><h2>ESP32 connection</h2><p class="muted">Connect to an ESP32 running the included sample firmware.</p></div><span class="tag" id="connectionTag">DEMO</span></div>
+            <label class="full-label">ESP32 local IP address<input id="deviceUrl" type="url" placeholder="http://192.168.1.50"></label>
+            <div class="button-row"><button class="primary-btn" id="connectBtn">Connect device</button><button class="secondary-btn" id="demoBtn">Use demo mode</button></div>
+            <p class="helper">Your phone/computer and ESP32 must be on the same Wi-Fi network. The sample firmware exposes <code>/api/reading</code>. Browser access may require allowing local-network access.</p>
+            <div class="connection-note" id="connectionNote">Currently showing simulated readings.</div>
+          </article>
+          <article class="panel"><div class="panel-head"><div><h2>Alert preferences</h2><p class="muted">Local dashboard notifications</p></div></div><label class="toggle-row"><span><b>Visual warning banner</b><small>Show a warning when readings exceed limits.</small></span><input type="checkbox" id="visualAlerts" checked></label><label class="toggle-row"><span><b>Sound alert</b><small>Play a short tone in this browser.</small></span><input type="checkbox" id="soundAlerts"></label><button class="secondary-btn" id="testAlert">Test alert</button></article>
+          <article class="panel"><div class="panel-head"><div><h2>About this prototype</h2><p class="muted">MediSafe monitoring interface</p></div><span class="tag">V1.0</span></div><div class="about-list"><p><b>Controller</b><span>ESP32</span></p><p><b>Temperature sensor</b><span>DS18B20</span></p><p><b>Humidity sensor</b><span>DHT22</span></p><p><b>Dashboard</b><span>Responsive web app</span></p><p><b>Data storage</b><span>Browser session / local device</span></p></div></article>
+        </div>
+      </section>
+      <footer class="footer">MEDISAFE · SMART STORAGE MONITORING <span>Prototype interface</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
