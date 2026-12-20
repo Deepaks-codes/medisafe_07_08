@@ -48,3 +48,6 @@ The firmware returns JSON from `/api/reading`, for example:
 - Thresholds in the UI are illustrative defaults only. Storage limits vary by medicine; follow the product label and validated storage requirements.
 - This prototype is not calibrated, validated, or suitable for making medicine-safety decisions. Use a calibrated, independently validated monitoring device for real medicine storage.
 - The browser dashboard only records readings while it is open. It is not a cloud database or a guaranteed background alert service.
+
+hardware simulation model : https://app.tinkered.ai/community/41edbda9-c7a9-4ec4-bba6-b89b12c296a7/medisafe
+
